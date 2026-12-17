@@ -1,0 +1,36 @@
+# ============================================================================
+# decision-model-router 示例配置
+#
+# 1) AgentScope Java 2.0.5 的 decisions 能力由 JEV 提供；
+# 2) provider 可以指向官方 JEV 或任意兼容 JEV System One 的服务地址；
+# 3) api-key / base-url / timeout / retry 都是厂商级配置；
+# 4) models 下的模型别名对应 JevClient 的 model 配置。
+# ============================================================================
+model-router:
+  decision:
+    default-provider: typesafe
+    providers:
+      typesafe:
+        # 为空时使用 https://api.typesafe.ai
+        base-url: https://api.typesafe.ai
+        # 为空时 JevClient 会回退读取 TYPESAFE_API_KEY / JEV_API_KEY
+        api-key: ${TYPESAFE_API_KEY}
+        timeout: 5s
+        max-retries: 2
+        initial-backoff: 500ms
+        default-model: decisions
+        models:
+          decisions:
+            model-name: jev-latest
+          # model-name 为空时同样使用 JevClient 默认模型 jev-latest
+          default:
+            {}
+
+      # OpenRouter 的 System One 端点兼容 TypeSafe JevClient
+      openrouter:
+        base-url: https://openrouter.ai/api
+        api-key: ${OPENROUTER_API_KEY}
+        default-model: jev
+        models:
+          jev:
+            model-name: jev-latest
