@@ -29,7 +29,7 @@ import java.util.Map;
  * <p>AgentScope Java 2.0.5 内置的 decisions 能力只有 JEV（System One），因此当前厂商配置中的
  * 协议固定为 JEV；不同厂商 key 可以指向不同的 JEV 兼容服务地址和 API Key。
  */
-@ConfigurationProperties(prefix = "model-router.decision", ignoreUnknownFields = false)
+@ConfigurationProperties(prefix = "loongmain.model-router.decision", ignoreUnknownFields = false)
 public class DecisionRouterProperties {
 
     /**

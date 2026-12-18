@@ -6,9 +6,9 @@
 
     <parent>
         <groupId>io.github.loongmain</groupId>
-        <artifactId>model-router-starter</artifactId>
+        <artifactId>agent-starter-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
-        <relativePath>../model-router-starter/pom.xml</relativePath>
+        <relativePath>../agent-starter-parent/pom.xml</relativePath>
     </parent>
 
     <artifactId>decision-model-router</artifactId>

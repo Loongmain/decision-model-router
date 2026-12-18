@@ -38,7 +38,7 @@ class DefaultDecisionRouter implements DecisionRouter {
         if (configuredDefault != null) {
             if (!properties.getProviders().containsKey(configuredDefault)) {
                 throw new IllegalArgumentException(
-                        "model-router.decision.default-provider 指向不存在的厂商: "
+                        "loongmain.model-router.decision.default-provider 指向不存在的厂商: "
                                 + configuredDefault + "，可选厂商: "
                                 + properties.getProviders().keySet());
             }
@@ -55,7 +55,7 @@ class DefaultDecisionRouter implements DecisionRouter {
         String provider = activeProvider.get();
         if (provider == null) {
             throw new IllegalStateException(
-                    "没有配置任何 Decision 厂商，请检查 model-router.decision.providers");
+                    "没有配置任何 Decision 厂商，请检查 loongmain.model-router.decision.providers");
         }
         return getJevClient(provider);
     }

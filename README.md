@@ -1,12 +1,12 @@
 # decision-model-router
 
 基于 **Spring Boot 4.2.0** 与 **AgentScope Java 2.0.5** 的 JEV 决策客户端 Starter。
-通过 `model-router.decision.*` 配置多个厂商和模型别名，业务代码按「厂商 key + 模型别名」
+通过 `loongmain.model-router.decision.*` 配置多个厂商和模型别名，业务代码按「厂商 key + 模型别名」
 取得 AgentScope 官方的 `JevClient`。
 
 Java 包名：`io.github.loongmain.modelrouter.decision`。
 
-当前版本为 `0.1.0-SNAPSHOT`，由父项目 `model-router-starter` 管理版本和依赖坐标。
+当前版本为 `0.1.0-SNAPSHOT`，由父项目 `agent-starter-parent` 管理版本和依赖坐标。
 
 ## AgentScope 2.0.5 能力边界
 
@@ -44,7 +44,7 @@ OpenRouter 接入本项目，只需要修改 `base-url` 和 `api-key`，不需�
     <dependencies>
         <dependency>
             <groupId>io.github.loongmain</groupId>
-            <artifactId>model-router-starter</artifactId>
+            <artifactId>agent-starter-parent</artifactId>
             <version>0.1.0-SNAPSHOT</version>
             <type>pom</type>
             <scope>import</scope>
@@ -61,26 +61,27 @@ OpenRouter 接入本项目，只需要修改 `base-url` 和 `api-key`，不需�
 ## 配置
 
 ```yaml
-model-router:
-  decision:
-    default-provider: typesafe
-    providers:
-      typesafe:
-        # 可省略，默认 https://api.typesafe.ai
-        base-url: https://api.typesafe.ai
-        # 可省略，JevClient 会回退读取 TYPESAFE_API_KEY / JEV_API_KEY
-        api-key: ${TYPESAFE_API_KEY}
-        # 可省略，JevClient 默认 5s
-        timeout: 5s
-        # 可省略，JevClient 默认 2 次，首次退避 500ms
-        max-retries: 2
-        initial-backoff: 500ms
-        # 该厂商默认模型别名
-        default-model: decisions
-        models:
-          decisions:
-            # 可省略，默认 jev-latest
-            model-name: jev-latest
+loongmain:
+  model-router:
+    decision:
+      default-provider: typesafe
+      providers:
+        typesafe:
+          # 可省略，默认 https://api.typesafe.ai
+          base-url: https://api.typesafe.ai
+          # 可省略，JevClient 会回退读取 TYPESAFE_API_KEY / JEV_API_KEY
+          api-key: ${TYPESAFE_API_KEY}
+          # 可省略，JevClient 默认 5s
+          timeout: 5s
+          # 可省略，JevClient 默认 2 次，首次退避 500ms
+          max-retries: 2
+          initial-backoff: 500ms
+          # 该厂商默认模型别名
+          default-model: decisions
+          models:
+            decisions:
+              # 可省略，默认 jev-latest
+              model-name: jev-latest
 ```
 
 ### 厂商字段
@@ -106,18 +107,19 @@ model-router:
 OpenRouter 的 System One 端点兼容 TypeSafe 客户端，可以把 OpenRouter 当作一个 JEV 厂商配置：
 
 ```yaml
-model-router:
-  decision:
-    default-provider: openrouter
-    providers:
-      openrouter:
-        # JevClient 会把 /v1/systemone 追加到该地址
-        base-url: https://openrouter.ai/api
-        api-key: ${OPENROUTER_API_KEY}
-        default-model: jev
-        models:
-          jev:
-            model-name: jev-latest
+loongmain:
+  model-router:
+    decision:
+      default-provider: openrouter
+      providers:
+        openrouter:
+          # JevClient 会把 /v1/systemone 追加到该地址
+          base-url: https://openrouter.ai/api
+          api-key: ${OPENROUTER_API_KEY}
+          default-model: jev
+          models:
+            jev:
+              model-name: jev-latest
 ```
 
 `JevClient` 最终请求：
@@ -196,7 +198,7 @@ decisionRouter.currentProvider();
 
 ```bash
 # 1. 安装父 POM
-mvn -f ../model-router-starter/pom.xml clean install -Dgpg.skip=true
+mvn -f ../agent-starter-parent/pom.xml clean install -Dgpg.skip=true
 
 # 2. 构建并测试当前 Starter
 mvn -f pom.xml clean verify -Dgpg.skip=true
@@ -209,7 +211,7 @@ POM 已包含 Maven Central 所需元数据、Apache-2.0 LICENSE、Source/Javado
 
 发布顺序：
 
-1. 先重新发布父项目 `model-router-starter`，因为父 POM 新增了 JEV 依赖管理和本项目坐标；
+1. 先重新发布父项目 `agent-starter-parent`，因为父 POM 新增了 JEV 依赖管理和本项目坐标；
 2. 在 IDEA 中打开本项目，执行 `clean` → `deploy`；
 3. 或执行：
 
